@@ -53,6 +53,12 @@ test("pasted .env text replaces a selected key", async () => {
   expect(last().map((r) => r.key)).toEqual(["A", "B"])
 })
 
+test("a multi-line paste that is not .env text drops the newline", async () => {
+  const { last } = await setup([{ id: "a", key: "", value: "" }])
+  await fireEvent.changeText(screen.getByLabelText("Key 1"), "FOO\nBAR")
+  expect(last().map((r) => r.key)).toEqual(["FOOBAR"])
+})
+
 test("flags duplicate keys", async () => {
   await setup([
     { id: "a", key: "A", value: "" },
