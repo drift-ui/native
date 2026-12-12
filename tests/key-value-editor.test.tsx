@@ -59,6 +59,12 @@ test("a multi-line paste that is not .env text drops the newline", async () => {
   expect(last().map((r) => r.key)).toEqual(["FOOBAR"])
 })
 
+test("a pasted quoted value keeps backslashes that are not escapes", async () => {
+  const { last } = await setup([{ id: "a", key: "", value: "" }])
+  await fireEvent.changeText(screen.getByLabelText("Key 1"), 'P="C:\\tools"\nQ=1')
+  expect(last()[0].value).toBe("C:\\tools")
+})
+
 test("flags duplicate keys", async () => {
   await setup([
     { id: "a", key: "A", value: "" },
