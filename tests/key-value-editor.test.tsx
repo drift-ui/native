@@ -90,3 +90,12 @@ test("a paste above other rows focuses the last pasted row", async () => {
   await fireEvent.changeText(screen.getByLabelText("Key 1"), "A=1\nB=2")
   expect(focus.mock.contexts.at(-1).props["aria-label"]).toBe("Key 2")
 })
+
+test("pasted .env text that starts with the current key replaces it", async () => {
+  const { last } = await setup([{ id: "a", key: "HOST", value: "" }])
+  await fireEvent.changeText(screen.getByLabelText("Key 1"), "HOST=1\nPORT=2")
+  expect(last().map((r) => [r.key, r.value])).toEqual([
+    ["HOST", "1"],
+    ["PORT", "2"],
+  ])
+})
