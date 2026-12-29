@@ -24,7 +24,7 @@ bun install
 bun start
 ```
 
-Press `i` for iOS or `a` for Android. `App.tsx` is the preview screen.
+Press `i` for iOS or `a` for Android, or scan the QR code with Expo Go on your phone. `App.tsx` is the preview screen.
 
 ## Porting a component
 

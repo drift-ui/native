@@ -47,7 +47,7 @@ Press `i` for the iOS simulator or `a` for Android, or scan the QR code with Exp
 ```text
 registry.json                  item manifest read by `shadcn build`
 registry/default/ui/*.tsx      component source, plus React Native Reusables primitives
-registry/default/lib/*.ts      installed from @drift-ui, never edited here
+registry/default/lib/*.ts      installed from @drift-ui, never edited here (utils.ts is local)
 registry/default/hooks/*.ts    installed from @drift-ui, never edited here
 App.tsx                        preview screen
 tests/                         Jest suites (jest-expo, React Native Testing Library)

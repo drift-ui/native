@@ -52,7 +52,7 @@ Skip issues that already have an assignee or a linked open pull request (`gh iss
 gh issue view <n> --comments
 ```
 
-Read the web component in drift-ui/ui too: its source, its lib file and its tests. If the issue is ambiguous, ask in the conversation before writing code. Do not guess an API.
+Read the web component in drift-ui/ui too: its source, its lib file if it has one, and its tests. If the issue is ambiguous, ask in the conversation before writing code. Do not guess an API.
 
 ### 3. Claim it and branch
 

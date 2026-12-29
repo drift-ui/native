@@ -12,7 +12,7 @@
 
 ## Checklist
 
-- [ ] `bun run typecheck`, `bun run lint` and `bun run test` pass
+- [ ] `bun run format:check`, `bun run typecheck`, `bun run lint`, `bun run test` and `bun run registry:build` pass
 - [ ] Tests cover what a user does: typing, pressing, submitting
 - [ ] New components are added to `registry.json` and the README table, each at its alphabetical position
 - [ ] Checked on iOS
