@@ -99,7 +99,8 @@ function KeyValueEditor({
         return
       }
     }
-    update(row.id, { key: text })
+    // Not .env text: drop newlines like a single-line web input does.
+    update(row.id, { key: text.replace(/[\r\n]/g, "") })
   }
 
   return (

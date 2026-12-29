@@ -32,7 +32,12 @@ function readQuoted(text: string) {
   for (let index = 1; index < text.length; index++) {
     const character = text[index]
     if (character === quote) return value
-    if (quote === '"' && character === "\\" && index + 1 < text.length) {
+    const escaped = text[index + 1]
+    if (
+      quote === '"' &&
+      character === "\\" &&
+      (escaped === '"' || escaped === "\\")
+    ) {
       value += text[++index]
       continue
     }
@@ -55,7 +60,7 @@ export function pasteRows(rows: KeyValueRow[], index: number, text: string) {
   if (entries.length === 0) return null
 
   const pasted = entries.map((entry) => createRow(entry.key, entry.value))
-  const current = rows[index]
+  const current = rows[index]!
   const replacesCurrent = current.key === "" && current.value === ""
   return [
     ...rows.slice(0, index + (replacesCurrent ? 0 : 1)),
