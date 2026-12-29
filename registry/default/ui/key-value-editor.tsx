@@ -94,7 +94,10 @@ function KeyValueEditor({
       const pasted = appended ? text.slice(row.key.length) : text
       const next = pasteRows(base, index, pasted)
       if (next) {
-        pendingFocus.current = next.at(-1)?.id ?? null
+        // Focus the last pasted row, which is not the tail when rows follow it.
+        const kept = new Set(base.map((r) => r.id))
+        pendingFocus.current =
+          [...next].reverse().find((r) => !kept.has(r.id))?.id ?? null
         setRows(next)
         return
       }

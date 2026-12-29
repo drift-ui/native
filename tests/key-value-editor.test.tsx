@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react-native"
+import { TextInput } from "react-native"
 
 import {
   KeyValueEditor,
@@ -85,4 +86,15 @@ test("flags duplicate keys", async () => {
 test("masks values when secretValues is set", async () => {
   await render(<KeyValueEditor defaultValue={rows} secretValues />)
   expect(screen.getByLabelText("Value 1").props.secureTextEntry).toBe(true)
+})
+
+test("a paste above other rows focuses the last pasted row", async () => {
+  const focus = TextInput.prototype.focus as unknown as jest.Mock
+  await setup([
+    { id: "a", key: "", value: "" },
+    { id: "b", key: "PORT", value: "5432" },
+  ])
+  focus.mockClear()
+  await fireEvent.changeText(screen.getByLabelText("Key 1"), "A=1\nB=2")
+  expect(focus.mock.contexts.at(-1).props["aria-label"]).toBe("Key 2")
 })
