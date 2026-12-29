@@ -88,7 +88,7 @@ function KeyValueEditor({
     if (text.includes("\n") || text.length - row.key.length > 1) {
       // Text that starts with the key and then "=" is a whole .env line, not an append.
       const appended =
-        text.startsWith(row.key) && !text.slice(row.key.length).startsWith("=")
+        text.startsWith(row.key) && !text.slice(row.key.length).trimStart().startsWith("=")
       // A paste over a selection replaced the old key, so drop it first.
       const base = appended
         ? rows

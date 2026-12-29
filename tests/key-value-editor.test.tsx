@@ -107,3 +107,12 @@ test("pasted .env text that starts with the current key replaces it", async () =
     ["PORT", "2"],
   ])
 })
+
+test("a pasted .env line with a space before = also replaces the key", async () => {
+  const { last } = await setup([{ id: "a", key: "HOST", value: "" }])
+  await fireEvent.changeText(screen.getByLabelText("Key 1"), "HOST =1\nPORT=2")
+  expect(last().map((r) => [r.key, r.value])).toEqual([
+    ["HOST", "1"],
+    ["PORT", "2"],
+  ])
+})
