@@ -88,7 +88,8 @@ function KeyValueEditor({
     if (text.includes("\n") || text.length - row.key.length > 1) {
       // Text that starts with the key and then "=" is a whole .env line, not an append.
       const appended =
-        text.startsWith(row.key) && !text.slice(row.key.length).trimStart().startsWith("=")
+        text.startsWith(row.key) &&
+        !text.slice(row.key.length).trimStart().startsWith("=")
       // A paste over a selection replaced the old key, so drop it first.
       const base = appended
         ? rows
@@ -109,11 +110,7 @@ function KeyValueEditor({
   }
 
   return (
-    <View
-      role="group"
-      className={cn("gap-2", className)}
-      {...props}
-    >
+    <View role="group" className={cn("gap-2", className)} {...props}>
       {rows.length > 0 && (
         <View
           aria-hidden
@@ -137,7 +134,8 @@ function KeyValueEditor({
               <Input
                 ref={(input: unknown) => {
                   // unknown: the reusables Input types its ref as the TextInput class.
-                  if (input) keyInputs.current.set(row.id, input as TextInputHandle)
+                  if (input)
+                    keyInputs.current.set(row.id, input as TextInputHandle)
                   else keyInputs.current.delete(row.id)
                 }}
                 aria-label={`${keyLabel} ${number}${isDuplicate ? ", duplicate key" : ""}`}
